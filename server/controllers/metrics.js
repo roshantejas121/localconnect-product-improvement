@@ -2,22 +2,21 @@ const prisma = require('../prismaClient');
 
 exports.getMetrics = async (req, res) => {
   try {
-    const totalPosts = await prisma.post.count();
-    const totalIssues = await prisma.issue.count();
-    const tasksCompleted = await prisma.task.count({
-      where: { status: 'COMPLETED' }
-    });
-    
-    // Example activity score (simple calculation)
-    const activityScore = totalPosts * 5 + totalIssues * 10 + tasksCompleted * 20;
+    const [totalPosts, totalIssues, totalEvents, totalRecommendations] = await Promise.all([
+      prisma.post.count(),
+      prisma.issue.count(),
+      prisma.event.count(),
+      prisma.recommendation.count()
+    ]);
 
     res.json({
       totalPosts,
       totalIssues,
-      tasksCompleted,
-      activityScore
+      totalEvents,
+      totalRecommendations,
+      communityContributions: totalPosts + totalEvents + totalRecommendations
     });
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch metrics' });
+    res.status(500).json({ error: 'Failed to fetch community metrics' });
   }
 };
