@@ -36,9 +36,9 @@ The frontend production build completed successfully with `npm run build`. The c
 
 | Service | Link | Status |
 | --- | --- | --- |
-| Frontend | To be added after Vercel or Netlify deployment | The production build is ready. |
-| Backend | To be added after Render or Railway deployment with PostgreSQL | The API is ready and requires a hosted PostgreSQL connection string. |
+| Frontend | Deployment-ready via `client/vercel.json`; no Vercel/Netlify account deployment was available in this session | The production build is ready. |
+| Backend | Deployment-ready via `render.yaml`; requires a hosted PostgreSQL `DATABASE_URL` | The API is ready and requires a hosted PostgreSQL connection string. |
 
 ## Repository submission
 
-The public repository and pull request links will be added here after the GitHub publication step is completed. The demo video link will be added after recording and uploading the explanation video to Google Drive.
+The public repository is [localconnect-product-improvement](https://github.com/roshantejas121/localconnect-product-improvement). The pull request is [Improve LocalConnect community features](https://github.com/roshantejas121/localconnect-product-improvement/pull/1). The captioned three-minute demo video is available on [Google Drive](https://drive.google.com/file/d/1V4LR_dkXJjOJqFJaH-OJ2dkQ7UkZb24s/view?usp=sharing) with anyone-with-the-link access.
